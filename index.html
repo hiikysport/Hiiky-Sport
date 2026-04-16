@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hiiky Sport App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body style="margin:0; font-family:Arial; background:#000; color:white; text-align:center;">
+
+  <h1>🔥 Hiiky Sport</h1>
+  <p>Your sports app</p>
+
+  <hr>
+
+  <h2>📸 Upload your images</h2>
+
+  <input type="file" accept="image/*" multiple onchange="loadImages(event)">
+
+  <div id="gallery"></div>
+
+  <script>
+    function loadImages(event) {
+      const gallery = document.getElementById("gallery");
+      gallery.innerHTML = "";
+
+      for (let i = 0; i < event.target.files.length; i++) {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(event.target.files[i]);
+        img.style.width = "200px";
+        img.style.margin = "10px";
+        gallery.appendChild(img);
+      }
+    }
+  </script>
+
+</body>
+</html>
